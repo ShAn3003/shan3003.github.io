@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { Profile } from "@/components/Profile";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,15 +23,20 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&family=Noto+Serif+SC:wght@400;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
           rel="stylesheet"
         />
       </head>
       <body>
         <a className="skip-link" href="#main">跳到主要内容</a>
-        <Header />
-        <main id="main" className="shell page-content">{children}</main>
-        <Footer />
+        <div className="frame">
+          <Profile />
+          <main id="main" className="content">{children}</main>
+          <footer className="site-footer">
+            <span>© 2026 Shan Xie · Research Notes</span>
+            <a href="https://github.com/ShAn3003" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </footer>
+        </div>
       </body>
     </html>
   );
