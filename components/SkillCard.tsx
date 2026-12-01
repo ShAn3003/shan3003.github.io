@@ -14,7 +14,6 @@ export function SkillCard({ skill }: { skill: Skill }) {
         <div><dt>解决</dt><dd>{skill.solves}</dd></div>
         <div><dt>触发</dt><dd>{skill.trigger}</dd></div>
       </dl>
-      <div className="tag-row">{skill.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
       {skill.url && <a className="text-link" href={skill.url} rel="noreferrer">项目来源 →</a>}
     </article>
   );

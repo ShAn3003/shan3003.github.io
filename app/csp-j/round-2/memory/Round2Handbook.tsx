@@ -145,7 +145,7 @@ export function Round2Handbook() {
 
   return <div className="memory-handbook">
     <section className="memory-hero">
-      <div><p className="eyebrow">CSP-J 第二轮 · 编程复习</p><h1>基础知识速查</h1><p>配合每年 T1/T2 路线，只保留循环、模拟、排序、整数边界等入门知识。先通过路线里的简单练习，再尝试真题；第二题有些需要更多过渡训练。</p><div className="memory-hero-links"><a href="/csp-j/round-2/">← 返回第二轮图谱</a><button type="button" className="button" onClick={() => window.print()}>打印手册</button></div></div>
+      <div><p className="eyebrow">CSP-J 第二轮 · 编程复习</p><h1>基础知识速查</h1><p>配合 T1/T2 路线，只保留循环、模拟、排序、整数边界等入门知识。</p><div className="memory-hero-links"><a href="/csp-j/round-2/">← 返回第二轮图谱</a><button type="button" className="button" onClick={() => window.print()}>打印手册</button></div></div>
       <div className="memory-progress"><strong>{learned.size}<small> / {points.length}</small></strong><span>已标记掌握</span><div><i style={{ width: `${learned.size / points.length * 100}%` }} /></div></div>
     </section>
 
@@ -164,7 +164,7 @@ export function Round2Handbook() {
         return <section key={group} className="memory-group">
           <header><p>{String(categories.indexOf(group)).padStart(2, "0")}</p><h2>{group}</h2><span>{groupPoints.length} 个考点</span></header>
           <div className="memory-grid">{groupPoints.map((point) => <article key={point.id} className={learned.has(point.id) ? "is-learned" : ""}>
-            <div className="memory-card-top"><span>{point.category}</span><label><input type="checkbox" checked={learned.has(point.id)} onChange={() => toggleLearned(point.id)} /> 已掌握</label></div>
+            <div className="memory-card-top"><label><input type="checkbox" checked={learned.has(point.id)} onChange={() => toggleLearned(point.id)} /> 已掌握</label></div>
             <h3>{point.title}</h3>
             <h4>方法与复杂度</h4><ul>{point.must.map((item) => <li key={item}>{item}</li>)}</ul>
             <p className="memory-trap"><strong>易错：</strong>{point.trap}</p>
@@ -176,7 +176,6 @@ export function Round2Handbook() {
       })}
     </div>
 
-    <section className="memory-sources"><div><p className="eyebrow">Sources</p><h2>校对与延伸资料</h2><p>手册按历年题目重新组织并用简洁语言归纳；标准定义与知识范围可沿以下资料继续核对。</p></div><ul>{sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}<span>↗</span></a></li>)}</ul></section>
-    <p className="memory-disclaimer">本手册用于复习，不代替 CCF 官方大纲与原题。类型大小、整数行为等实现相关问题，以题目给定环境和 C++ 标准规定为准。</p>
+    <section className="memory-sources"><div><p className="eyebrow">Sources</p><h2>校对与延伸资料</h2></div><ul>{sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}<span>↗</span></a></li>)}</ul></section>
   </div>;
 }

@@ -32,10 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div className="frame">
           <Profile />
           <main id="main" className="content">{children}</main>
-          <footer className="site-footer">
-            <span>© 2026 Shan Xie · Research Notes</span>
-            <a href="https://github.com/ShAn3003" target="_blank" rel="noreferrer">GitHub ↗</a>
-          </footer>
+          <footer className="site-footer"><span>© 2026 Shan Xie · Research Notes</span></footer>
         </div>
       </body>
     </html>

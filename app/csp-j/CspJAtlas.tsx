@@ -230,10 +230,10 @@ export function CspJAtlas({ years, fullYears }: { years: Paper[]; fullYears: Ful
 
       <section className="csp-practice" aria-labelledby="practice-title" ref={practiceRef}>
         <div className="csp-panel-heading csp-practice-heading csp-pdf-block">
-          <div><p className="csp-kicker">课堂工具 · 100 分制</p><h2 id="practice-title">随机历年练习</h2><p>选择题覆盖全部 7 个年份；阅读程序与完善程序分别抽取一套完整题组，避免拆散上下文。</p></div>
+          <div><p className="csp-kicker">课堂工具 · 100 分制</p><h2 id="practice-title">随机历年练习</h2></div>
           <div className="csp-practice-actions"><button type="button" className="button" onClick={() => setPracticeSeed(Date.now())} disabled={pdfBusy}>重新组卷</button><button type="button" className="button button-primary" onClick={downloadPdf} disabled={pdfBusy}>{pdfBusy ? "正在生成 PDF…" : "下载完整 PDF"}</button></div>
         </div>
-        <div className="csp-practice-note"><strong>完整试卷</strong><span>题干、选项、程序代码与图片均来自对应年度原题。PDF 在本机浏览器内生成，不会上传练习内容。</span></div>
+        <div className="csp-practice-note"><strong>完整试卷</strong><span>题目均来自对应年度原题，PDF 在本机生成。</span></div>
         {pdfError && <p className="csp-pdf-error" role="alert">{pdfError}</p>}
         {pdfDownload && <p className="csp-pdf-ready" role="status">PDF 已生成。若浏览器没有自动下载，<a href={pdfDownload.url} download={pdfDownload.name}>点击这里再次下载</a>。</p>}
         {[
@@ -294,7 +294,6 @@ export function CspJAtlas({ years, fullYears }: { years: Paper[]; fullYears: Ful
             <div><span>{resource.type}</span><small>{resource.topics}</small></div>
             <h3>{resource.title}</h3>
             <p>{resource.description}</p>
-            <b>开始学习 ↗</b>
           </a>)}
         </div>
       </section>

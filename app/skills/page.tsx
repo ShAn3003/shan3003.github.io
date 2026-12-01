@@ -15,7 +15,7 @@ export default function SkillsPage() {
     <>
       <header className="page-hero">
         <h1>Skills 是压缩后的经验</h1>
-        <p>每个 Skill 都来自真实任务中的重复摩擦：协议漂移、证据不足、续训失真或交付不可复现。这里记录它解决什么、何时触发，以及维护状态。</p>
+        <p>每个 Skill 都来自真实任务中的重复摩擦：协议漂移、证据不足、续训失真或交付不可复现。</p>
         <p className="catalog-date">目录审阅于 2026-08-21 · {skills.length} 个条目</p>
       </header>
 
@@ -29,10 +29,6 @@ export default function SkillsPage() {
         );
       })}
 
-      <aside className="catalog-note">
-        <strong>记录原则</strong>
-        <p>这里只展示公开、安全的能力摘要，不发布本机路径、私有数据或内部提示。原创、维护与采用分开标注，避免把安装的社区能力写成个人作品。</p>
-      </aside>
     </>
   );
 }

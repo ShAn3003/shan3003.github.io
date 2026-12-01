@@ -280,7 +280,6 @@ a:hover {
 .home h2,
 .about-sections h2,
 .section-heading h2,
-.catalog-note strong,
 .csp-panel-heading h2,
 .memory-method h2 {
   font-family: var(--font-sans);
@@ -306,12 +305,10 @@ time,
 .eyebrow,
 .csp-kicker,
 .catalog-date,
-.post-author,
 .post-date,
 .skill-type,
 .csp-meta,
 .more,
-.tag-row,
 .work-meta,
 .work-result,
 .entry-head span,
@@ -351,7 +348,6 @@ time,
 .csp-practice-group h3 span,
 .csp-resource-grid small,
 .csp-resource-grid span,
-.csp-resource-grid b,
 .csp-handbook-link span,
 .csp-pdf-error,
 .csp-pdf-ready,
@@ -469,7 +465,6 @@ textarea.input {
 .status,
 .csp-filters > div span,
 .csp-detail-top span,
-.memory-card-top > span,
 .csp-resource-grid span {
   display: inline-flex;
   align-items: center;
@@ -824,32 +819,11 @@ textarea.input {
   line-height: var(--text-sm-line-height);
 }
 
-.tag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-16);
-  margin-top: var(--space-16);
-  color: var(--text-secondary);
-  font-size: var(--text-xs);
-  line-height: var(--text-xs-line-height);
-}
-
 .text-link {
   display: inline-block;
   margin-top: var(--space-16);
   font-size: var(--text-sm);
   line-height: var(--text-sm-line-height);
-}
-
-.catalog-note {
-  margin-top: var(--space-48);
-  padding-top: var(--space-24);
-  border-top: 1px solid var(--border);
-}
-
-.catalog-note p {
-  margin-top: var(--space-8);
-  color: var(--text-secondary);
 }
 
 /* ============================================================================
@@ -872,14 +846,8 @@ textarea.input {
   letter-spacing: -0.01em;
 }
 
-.post-author {
-  margin-top: var(--space-16);
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
-  line-height: var(--text-sm-line-height);
-}
-
 .post-date {
+  margin-top: var(--space-16);
   margin-top: var(--space-4);
   color: var(--text-secondary);
   font-size: var(--text-sm);
@@ -1582,17 +1550,7 @@ textarea.input {
   color: var(--text-secondary);
 }
 
-.csp-resource-grid b {
-  display: block;
-  margin-top: var(--space-8);
-  font-size: var(--text-xs);
-  line-height: var(--text-xs-line-height);
-  font-weight: var(--font-weight-semibold);
-  color: var(--accent);
-}
-
-.csp-source,
-.memory-disclaimer {
+.csp-source {
   margin-top: var(--space-48);
   font-size: var(--text-xs);
   line-height: var(--text-xs-line-height);
@@ -1836,6 +1794,10 @@ textarea.input {
 .memory-card-top input {
   margin: 0;
   accent-color: var(--accent);
+}
+
+.memory-handbook .memory-card-top > label {
+  margin-left: auto;
 }
 
 .memory-card-top a {
@@ -2491,7 +2453,6 @@ textarea.input {
   .memory-toolbar,
   .memory-method,
   .memory-sources,
-  .memory-disclaimer,
   .memory-card-top label,
   .memory-grid details {
     display: none !important;
