@@ -9,8 +9,8 @@ export default function Home() {
     <div className="home">
       <section className="home-intro" aria-labelledby="home-title">
         <h1 id="home-title">Shan Xie</h1>
-        <p>关注多语视觉语言模型、跨语言一致性与可信评测。</p>
-        <p>这里记录研究过程、阅读笔记，以及科研工作中积累的工具与经验。</p>
+        <p>东北大学人工智能专业硕士生，研究方向是 NLP 与 LLM 算法。</p>
+        <p>关注多模态大语言模型的跨语言一致性，以及 Skill 与 Agent 的自动优化。这里记录研究过程、阅读笔记，以及科研工作中积累的工具与经验。</p>
       </section>
 
       <section className="home-notes" aria-labelledby="notes-title">

@@ -145,15 +145,15 @@ export function Round2Handbook() {
 
   return <div className="memory-handbook">
     <section className="memory-hero">
-      <div><p className="eyebrow">CSP-J 第二轮 · 编程复习</p><h1>基础知识速查</h1><p>配合每年 T1/T2 路线，只保留循环、模拟、排序、整数边界等入门知识。先通过路线里的简单练习，再尝试真题；第二题有些需要更多过渡训练。</p><div className="memory-hero-links"><a href="/csp-j/round-2/">← 返回第二轮图谱</a><button type="button" onClick={() => window.print()}>打印手册</button></div></div>
+      <div><p className="eyebrow">CSP-J 第二轮 · 编程复习</p><h1>基础知识速查</h1><p>配合每年 T1/T2 路线，只保留循环、模拟、排序、整数边界等入门知识。先通过路线里的简单练习，再尝试真题；第二题有些需要更多过渡训练。</p><div className="memory-hero-links"><a href="/csp-j/round-2/">← 返回第二轮图谱</a><button type="button" className="button" onClick={() => window.print()}>打印手册</button></div></div>
       <div className="memory-progress"><strong>{learned.size}<small> / {points.length}</small></strong><span>已标记掌握</span><div><i style={{ width: `${learned.size / points.length * 100}%` }} /></div></div>
     </section>
 
     <section className="memory-method"><h2>建议使用方法</h2><ol><li><strong>先遮住答案</strong><span>只看标题，尝试说明适用条件和复杂度。</span></li><li><strong>再做一分钟自测</strong><span>展开问题，写下答案后核对。</span></li><li><strong>最后回到真题</strong><span>根据关联题号编程提交，再用错误样例复盘。</span></li></ol></section>
 
     <section className="memory-toolbar" aria-label="筛选背诵内容">
-      <label><span>搜索考点</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="例如：模拟、排序、整数" /></label>
-      <div>{categories.map((item) => <button key={item} type="button" className={category === item ? "is-active" : ""} onClick={() => setCategory(item)}>{item}</button>)}</div>
+      <label><span>搜索考点</span><input className="input" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="例如：模拟、排序、整数" /></label>
+      <div>{categories.map((item) => <button key={item} type="button" className={category === item ? "chip is-active" : "chip"} onClick={() => setCategory(item)}>{item}</button>)}</div>
       <p>显示 {visible.length} / {points.length} 个考点</p>
     </section>
 

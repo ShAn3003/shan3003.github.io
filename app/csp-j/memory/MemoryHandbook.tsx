@@ -84,15 +84,15 @@ export function MemoryHandbook() {
 
   return <div className="memory-handbook">
     <section className="memory-hero">
-      <div><p className="eyebrow">CSP-J 第一轮 · 考前复习</p><h1>背诵手册</h1><p>只整理适合直接记忆的定义、公式和易错结论。算法设计题仍需通过代码跟踪与练习理解，不能只靠背口诀。</p><div className="memory-hero-links"><a href="/csp-j/">← 返回题目图谱</a><button type="button" onClick={() => window.print()}>打印手册</button></div></div>
+      <div><p className="eyebrow">CSP-J 第一轮 · 考前复习</p><h1>背诵手册</h1><p>只整理适合直接记忆的定义、公式和易错结论。算法设计题仍需通过代码跟踪与练习理解，不能只靠背口诀。</p><div className="memory-hero-links"><a href="/csp-j/">← 返回题目图谱</a><button type="button" className="button" onClick={() => window.print()}>打印手册</button></div></div>
       <div className="memory-progress"><strong>{learned.size}<small> / {points.length}</small></strong><span>已标记掌握</span><div><i style={{ width: `${learned.size / points.length * 100}%` }} /></div></div>
     </section>
 
     <section className="memory-method"><h2>建议使用方法</h2><ol><li><strong>先遮住答案</strong><span>只看标题，尝试口述结论。</span></li><li><strong>再做一分钟自测</strong><span>展开问题，写下答案后核对。</span></li><li><strong>最后回到真题</strong><span>根据历年题号定位原题，检验是否会用。</span></li></ol></section>
 
     <section className="memory-toolbar" aria-label="筛选背诵内容">
-      <label><span>搜索考点</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="例如：二叉树、复杂度、进制" /></label>
-      <div>{categories.map((item) => <button key={item} type="button" className={category === item ? "is-active" : ""} onClick={() => setCategory(item)}>{item}</button>)}</div>
+      <label><span>搜索考点</span><input className="input" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="例如：二叉树、复杂度、进制" /></label>
+      <div>{categories.map((item) => <button key={item} type="button" className={category === item ? "chip is-active" : "chip"} onClick={() => setCategory(item)}>{item}</button>)}</div>
       <p>显示 {visible.length} / {points.length} 个考点</p>
     </section>
 
