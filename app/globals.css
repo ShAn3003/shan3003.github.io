@@ -140,16 +140,11 @@ a:hover {
   transform: none;
 }
 
-/* ---- 版心：正文 720px，CSP-J 学习工具用 1080px 宽布局 ---- */
+/* ---- 版心：页眉、页脚和所有页面共用同一个外壳宽度 ---- */
 .shell {
   max-width: calc(var(--content-width) + var(--space-48));
   margin-inline: auto;
   padding-inline: var(--space-24);
-}
-
-body:has(.csp-atlas) .shell,
-body:has(.memory-handbook) .shell {
-  max-width: calc(var(--content-width-wide) + var(--space-48));
 }
 
 .page-content {
@@ -707,7 +702,6 @@ time {
    ============================================================================ */
 .post {
   max-width: var(--content-width-reading);
-  margin-inline: auto;
   overflow-wrap: break-word;
 }
 
@@ -865,9 +859,8 @@ time {
 
 .csp-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-32) var(--space-64);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-32);
   padding-bottom: var(--space-48);
 }
 
@@ -942,7 +935,7 @@ time {
 
 .csp-year-links {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4) var(--space-32);
   margin-top: var(--space-16);
 }
@@ -1208,12 +1201,11 @@ time {
   color: var(--text-secondary);
 }
 
-/* 题目网格 + 详情侧栏 */
+/* 题目网格：详情面板排在网格上方，滚动时吸顶 */
 .csp-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-32);
-  align-items: start;
   margin-top: var(--space-32);
 }
 
@@ -1315,13 +1307,20 @@ time {
 
 .csp-detail {
   position: sticky;
-  top: var(--space-24);
-  padding: var(--space-24);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  top: 0;
+  z-index: 10;
+  order: -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: var(--space-8) var(--space-32);
+  margin-inline: calc(var(--space-24) * -1);
+  padding: var(--space-16) var(--space-24) var(--space-24);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
 }
 
 .csp-detail-top {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1329,7 +1328,7 @@ time {
 }
 
 .csp-detail h2 {
-  margin-top: var(--space-16);
+  margin-top: var(--space-8);
   font-size: var(--text-lg);
   line-height: var(--text-lg-line-height);
   font-weight: var(--font-weight-semibold);
@@ -1343,13 +1342,13 @@ time {
 }
 
 .csp-summary {
-  margin-top: var(--space-12);
+  margin-top: var(--space-8);
 }
 
 .csp-why {
-  margin-top: var(--space-16);
-  padding-top: var(--space-12);
-  border-top: 1px solid var(--border);
+  grid-column: 2;
+  grid-row: 2 / span 3;
+  align-self: start;
   font-size: var(--text-sm);
   line-height: var(--text-sm-line-height);
   color: var(--text-secondary);
@@ -1361,8 +1360,8 @@ time {
 }
 
 .csp-primary-link {
-  width: 100%;
-  margin-top: var(--space-16);
+  grid-column: 2;
+  margin-top: var(--space-8);
 }
 
 /* 延伸学习资源 */
@@ -1374,9 +1373,8 @@ time {
 
 .csp-resource-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-16) var(--space-64);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
 }
 
 .csp-resource-heading h2 {
@@ -1460,9 +1458,8 @@ time {
 
 .memory-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-32) var(--space-64);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-32);
   padding-bottom: var(--space-32);
 }
 
@@ -1480,6 +1477,7 @@ time {
 }
 
 .memory-progress {
+  justify-self: start;
   min-width: 200px;
   padding: var(--space-16);
   border: 1px solid var(--border);
@@ -1577,17 +1575,17 @@ time {
 /* 搜索与分类筛选：滚动长列表时吸顶 */
 .memory-toolbar {
   position: sticky;
-  top: var(--space-16);
+  top: 0;
   z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: var(--space-12) var(--space-24);
   margin-top: var(--space-32);
-  padding: var(--space-16);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  margin-inline: calc(var(--space-24) * -1);
+  padding: var(--space-16) var(--space-24);
   background: var(--bg);
+  border-bottom: 1px solid var(--border);
 }
 
 .memory-toolbar label {
@@ -1657,8 +1655,7 @@ time {
 
 .memory-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 var(--space-48);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .memory-grid article {
@@ -1804,8 +1801,8 @@ time {
 
 .memory-sources {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: var(--space-32) var(--space-64);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-32);
   margin-top: var(--space-64);
   padding-top: var(--space-24);
   border-top: 1px solid var(--border);
@@ -2111,44 +2108,6 @@ time {
 /* ============================================================================
    响应式
    ============================================================================ */
-@media (max-width: 900px) {
-  .csp-intro,
-  .csp-resource-heading,
-  .memory-hero,
-  .memory-sources {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .csp-stats {
-    gap: var(--space-32);
-  }
-
-  .csp-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .csp-detail {
-    position: static;
-    order: -1;
-  }
-
-  .csp-year-links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .csp-resource-grid {
-    gap: 0 var(--space-32);
-  }
-
-  .memory-method ol {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .memory-toolbar {
-    position: static;
-  }
-}
-
 @media (max-width: 620px) {
   .shell {
     padding-inline: var(--space-16);
@@ -2179,6 +2138,34 @@ time {
   .about-facts > div {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
+  }
+
+  /* 手机屏幕高度有限，吸顶面板改为随文档滚动 */
+  .csp-detail,
+  .memory-toolbar {
+    position: static;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .csp-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .csp-why {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: var(--space-12);
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--border);
+  }
+
+  .csp-primary-link {
+    grid-column: 1;
+  }
+
+  .memory-method ol {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .csp-grid {
@@ -2242,9 +2229,7 @@ time {
     display: none;
   }
 
-  .shell,
-  body:has(.csp-atlas) .shell,
-  body:has(.memory-handbook) .shell {
+  .shell {
     max-width: none;
     padding-inline: 0;
   }
