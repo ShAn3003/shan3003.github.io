@@ -44,14 +44,14 @@ type LearningResource = {
   url: string;
 };
 
-const topics = ["计算机基础", "C++语言", "数据结构", "数学与组合", "算法与图论", "程序综合"];
-const topicClass: Record<string, string> = {
-  计算机基础: "csp-topic-foundation",
-  "C++语言": "csp-topic-language",
-  数据结构: "csp-topic-data",
-  数学与组合: "csp-topic-math",
-  算法与图论: "csp-topic-algorithm",
-  程序综合: "csp-topic-program",
+// 题目格里只放得下短标签；完整考点名通过 aria-label 和详情面板给出。
+const topicShort: Record<string, string> = {
+  计算机基础: "基础",
+  "C++语言": "语言",
+  数据结构: "结构",
+  数学与组合: "数学",
+  算法与图论: "算法",
+  程序综合: "综合",
 };
 const sectionFor = (q: number) => q <= 15 ? "单项选择" : q <= 18 ? "阅读程序" : "完善程序";
 const scoreFor = (paper: Paper, q: number) => q <= 15 ? 2 : paper.scores[q - 16];
@@ -221,19 +221,19 @@ export function CspJAtlas({ years, fullYears }: { years: Paper[]; fullYears: Ful
         </div>
       </section>
 
-      <section className="csp-panel csp-years" aria-labelledby="difficulty-title">
+      <section className="csp-years" aria-labelledby="difficulty-title">
         <div className="csp-panel-heading"><div><h2 id="difficulty-title">年度难度与原题入口</h2><p>五星依据知识跨度、代码阅读强度和算法深度综合评估，并非官方评级。</p></div></div>
         <div className="csp-year-links">
           {years.map((paper) => <a key={paper.year} href={urlFor(paper)} target="_blank" rel="noreferrer"><span>{paper.year}<small>原题 ↗</small></span><b aria-label={`${paper.difficulty} 星难度`}>{starsFor(paper.difficulty)}</b></a>)}
         </div>
       </section>
 
-      <section className="csp-panel csp-practice" aria-labelledby="practice-title" ref={practiceRef}>
+      <section className="csp-practice" aria-labelledby="practice-title" ref={practiceRef}>
         <div className="csp-panel-heading csp-practice-heading csp-pdf-block">
-          <div><p className="csp-kicker">课堂工具 · 100 分制</p><h2 id="practice-title">随机历年练习</h2><p>选择题覆盖全部 7 个年份；阅读程序与完善程序分别抽取一套完整题组，避免拆散上下文。</p></div>
-          <div className="csp-practice-actions"><button type="button" onClick={() => setPracticeSeed(Date.now())} disabled={pdfBusy}>重新组卷</button><button type="button" onClick={downloadPdf} disabled={pdfBusy}>{pdfBusy ? "正在生成 PDF…" : "下载完整 PDF"}</button></div>
+          <div><p className="csp-kicker">课堂工具 · 100 分制</p><h2 id="practice-title">随机历年练习</h2></div>
+          <div className="csp-practice-actions"><button type="button" className="button" onClick={() => setPracticeSeed(Date.now())} disabled={pdfBusy}>重新组卷</button><button type="button" className="button button-primary" onClick={downloadPdf} disabled={pdfBusy}>{pdfBusy ? "正在生成 PDF…" : "下载完整 PDF"}</button></div>
         </div>
-        <div className="csp-practice-note"><strong>完整试卷</strong><span>题干、选项、程序代码与图片均来自对应年度原题。PDF 在本机浏览器内生成，不会上传练习内容。</span></div>
+        <div className="csp-practice-note"><strong>完整试卷</strong><span>题目均来自对应年度原题，PDF 在本机生成。</span></div>
         {pdfError && <p className="csp-pdf-error" role="alert">{pdfError}</p>}
         {pdfDownload && <p className="csp-pdf-ready" role="status">PDF 已生成。若浏览器没有自动下载，<a href={pdfDownload.url} download={pdfDownload.name}>点击这里再次下载</a>。</p>}
         {[
@@ -255,13 +255,12 @@ export function CspJAtlas({ years, fullYears }: { years: Paper[]; fullYears: Ful
 
       <section className="csp-filters" aria-label="筛选题目">
         <div><strong>筛选题目</strong><span>{visibleCount} 题</span></div>
-        <label>年份<select value={yearFilter} onChange={(event) => setYearFilter(event.target.value)}><option value="all">全部年份</option>{years.map((paper) => <option value={paper.year} key={paper.year}>{paper.year}</option>)}</select></label>
-        <label>题型<select value={sectionFilter} onChange={(event) => setSectionFilter(event.target.value)}><option value="all">全部题型</option>{["单项选择", "阅读程序", "完善程序"].map((section) => <option value={section} key={section}>{section}</option>)}</select></label>
+        <label>年份<select className="input" value={yearFilter} onChange={(event) => setYearFilter(event.target.value)}><option value="all">全部年份</option>{years.map((paper) => <option value={paper.year} key={paper.year}>{paper.year}</option>)}</select></label>
+        <label>题型<select className="input" value={sectionFilter} onChange={(event) => setSectionFilter(event.target.value)}><option value="all">全部题型</option>{["单项选择", "阅读程序", "完善程序"].map((section) => <option value={section} key={section}>{section}</option>)}</select></label>
       </section>
 
       <div className="csp-layout">
         <section className="csp-question-area" aria-label="历年题目">
-          <div className="csp-legend">{topics.map((topic) => <span key={topic}><i className={topicClass[topic]} />{topic}</span>)}</div>
           {visiblePapers.map((paper) => {
             const questions = paper.items.map((item, index) => ({ item, q: index + 1 })).filter(({ q }) => sectionFilter === "all" || sectionFor(q) === sectionFilter);
             if (!questions.length) return null;
@@ -269,7 +268,10 @@ export function CspJAtlas({ years, fullYears }: { years: Paper[]; fullYears: Ful
               <div className="csp-paper-heading"><div><h2>{paper.year} 年</h2><p>{paper.why}</p></div><div><b aria-label={`${paper.difficulty} 星难度`}>{starsFor(paper.difficulty)}</b><a href={urlFor(paper)} target="_blank" rel="noreferrer">原题 ↗</a></div></div>
               <div className="csp-grid">{questions.map(({ item, q }) => {
                 const active = selected.year === paper.year && selected.q === q;
-                return <button key={q} type="button" aria-pressed={active} aria-label={`${paper.year} 年第 ${q} 题，${item[0]}：${item[1]}`} onClick={() => setSelected({ year: paper.year, q })} className={`${topicClass[item[0]]} ${active ? "is-selected" : ""}`}>Q{q}</button>;
+                return <button key={q} type="button" aria-pressed={active} aria-label={`${paper.year} 年第 ${q} 题，${item[0]}：${item[1]}`} onClick={() => setSelected({ year: paper.year, q })} className={active ? "csp-cell is-selected" : "csp-cell"}>
+                  <span className="csp-cell-q">Q{q}</span>
+                  <span className="csp-cell-topic">{topicShort[item[0]] ?? item[0]}</span>
+                </button>;
               })}</div>
             </section>;
           })}
@@ -281,7 +283,7 @@ export function CspJAtlas({ years, fullYears }: { years: Paper[]; fullYears: Ful
           <p className="csp-meta">{sectionFor(selected.q)} · {scoreFor(selectedPaper, selected.q)} 分 · {subsFor(selectedPaper, selected.q)} 个小问</p>
           <p className="csp-summary">{selectedItem[1]}</p>
           <p className="csp-why"><strong>年度难度说明：</strong>{selectedPaper.why}</p>
-          <a className="csp-primary-link" href={urlFor(selectedPaper)} target="_blank" rel="noreferrer">打开 {selectedPaper.year} 年原题 ↗</a>
+          <a className="button button-primary csp-primary-link" href={urlFor(selectedPaper)} target="_blank" rel="noreferrer">打开 {selectedPaper.year} 年原题 ↗</a>
         </aside>
       </div>
 
@@ -292,7 +294,6 @@ export function CspJAtlas({ years, fullYears }: { years: Paper[]; fullYears: Ful
             <div><span>{resource.type}</span><small>{resource.topics}</small></div>
             <h3>{resource.title}</h3>
             <p>{resource.description}</p>
-            <b>开始学习 ↗</b>
           </a>)}
         </div>
       </section>

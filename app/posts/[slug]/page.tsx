@@ -22,7 +22,6 @@ export default async function PostPage({ params }: Props) {
     <article className="post">
       <header className="post-header">
         <h1>{post.title}</h1>
-        <p className="post-author">Shan Xie</p>
         <p className="post-date"><time dateTime={post.date}>{formatDate(post.date)}</time></p>
       </header>
       <div className="post-content" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
