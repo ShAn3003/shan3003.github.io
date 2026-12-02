@@ -42,6 +42,8 @@
   --text-2xl-line-height: 40px;
   --text-3xl: 40px;
   --text-3xl-line-height: 48px;
+  --text-4xl: 48px;
+  --text-4xl-line-height: 56px;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -60,8 +62,9 @@
   --radius: 8px;
   --radius-sm: 4px;
   --radius-pill: 9999px;
-  --frame-width: 1160px;
-  --profile-width: 300px;
+  --frame-width: 1440px;
+  --rail-width: 380px;
+  --content-width: 760px;
   --content-width-reading: 680px;
   --line-height-reading: 1.8;
   --paragraph-gap-reading: 1.5em;
@@ -153,32 +156,65 @@ a:hover {
 }
 
 /* ============================================================================
-   页面框架：左侧档案栏 + 右侧内容，全站共用同一个宽度
+   页面框架：通栏侧栏 + 右侧内容列，全站共用同一个宽度
    ============================================================================ */
 .frame {
   display: grid;
-  grid-template-columns: var(--profile-width) minmax(0, 1fr);
-  column-gap: var(--space-64);
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
   flex: 1;
   width: 100%;
   max-width: var(--frame-width);
   margin-inline: auto;
-  padding: var(--space-64) var(--space-32) var(--space-48);
+}
+
+/* 右侧内容列：正文限宽，页脚收在列内，侧栏因此可以通到页面底部 */
+.content-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+  padding-inline: var(--space-64);
 }
 
 .content {
+  flex: 1;
   min-width: 0;
+  padding-block: var(--space-64) var(--space-48);
 }
 
+.content > * {
+  max-width: var(--content-width);
+}
+
+/* 左侧侧栏：从页面顶部通到底部，里面的内容吸顶 */
 .profile {
+  position: relative;
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border);
+}
+
+/* 视口比框架宽时，把侧栏底色向左延伸到视口边缘 */
+.profile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 100vw;
+  background: var(--bg-subtle);
+}
+
+.profile-inner {
   position: sticky;
-  top: var(--space-32);
-  align-self: start;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: var(--space-64) var(--space-48) var(--space-48);
 }
 
 .profile-name {
-  font-size: var(--text-3xl);
-  line-height: var(--text-3xl-line-height);
+  font-size: var(--text-4xl);
+  line-height: var(--text-4xl-line-height);
   letter-spacing: -0.01em;
 }
 
@@ -198,8 +234,8 @@ a:hover {
 .profile-affil {
   margin-top: var(--space-24);
   color: var(--text-secondary);
-  font-size: var(--text-sm);
-  line-height: var(--text-sm-line-height);
+  font-size: var(--text-base);
+  line-height: var(--text-base-line-height);
 }
 
 .profile-affil span {
@@ -214,8 +250,8 @@ a:hover {
   padding-block: var(--space-12);
   border-block: 1px solid var(--border);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: var(--text-sm-line-height);
+  font-size: var(--text-base);
+  line-height: var(--text-base-line-height);
 }
 
 .profile-nav a {
@@ -246,8 +282,8 @@ a:hover {
   padding: 0;
   list-style: none;
   color: var(--text-secondary);
-  font-size: var(--text-sm);
-  line-height: var(--text-sm-line-height);
+  font-size: var(--text-base);
+  line-height: var(--text-base-line-height);
 }
 
 .profile-block li {
@@ -259,12 +295,10 @@ a:hover {
 }
 
 .site-footer {
-  grid-column: 1 / -1;
   display: flex;
   justify-content: space-between;
   gap: var(--space-16);
-  margin-top: var(--space-64);
-  padding-top: var(--space-16);
+  padding-block: var(--space-16) var(--space-24);
   border-top: 1px solid var(--border);
   color: var(--text-secondary);
   font-family: var(--font-sans);
@@ -283,12 +317,22 @@ a:hover {
 .csp-panel-heading h2,
 .memory-method h2 {
   font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  line-height: var(--text-2xs-line-height);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs-line-height);
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-secondary);
+}
+
+/* 说明性段落避免末行只剩一两个字 */
+.work > p,
+.entry-list p,
+.entry-list li,
+.archive-list article p,
+.skill-card > p,
+.skill-card dd {
+  text-wrap: pretty;
 }
 
 .eyebrow,
@@ -573,7 +617,7 @@ textarea.input {
 
 .post-list li {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-columns: 80px minmax(0, 1fr);
   gap: var(--space-16);
   align-items: baseline;
   padding-block: var(--space-12);
@@ -709,7 +753,7 @@ textarea.input {
 
 .archive-list article {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-columns: 80px minmax(0, 1fr);
   gap: var(--space-16);
   padding-block: var(--space-16);
   border-top: 1px solid var(--border);
@@ -2219,14 +2263,46 @@ textarea.input {
 /* ============================================================================
    响应式
    ============================================================================ */
-@media (max-width: 880px) {
+/* 中等宽度：侧栏略窄 */
+@media (max-width: 1279px) {
+  :root {
+    --rail-width: 340px;
+  }
+
+  .profile-inner {
+    padding: var(--space-48) var(--space-32);
+  }
+
+  .profile-name {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl-line-height);
+  }
+
+  .content-col {
+    padding-inline: var(--space-48);
+  }
+}
+
+/* 窄屏：侧栏变成顶部的通栏 */
+@media (max-width: 960px) {
   .frame {
-    grid-template-columns: minmax(0, 1fr);
-    padding: var(--space-32) var(--space-16) var(--space-48);
+    display: block;
   }
 
   .profile {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .profile::before {
+    display: none;
+  }
+
+  .profile-inner {
     position: static;
+    max-height: none;
+    overflow: visible;
+    padding: var(--space-32) var(--space-16) var(--space-16);
   }
 
   .profile-name {
@@ -2236,6 +2312,8 @@ textarea.input {
 
   .profile-affil {
     margin-top: var(--space-8);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-line-height);
   }
 
   /* 窄屏把单位信息并成一行 */
@@ -2253,6 +2331,8 @@ textarea.input {
 
   .profile-nav {
     margin-top: var(--space-16);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-line-height);
   }
 
   /* 窄屏只保留身份、导航和联系方式 */
@@ -2268,8 +2348,18 @@ textarea.input {
     display: none;
   }
 
-  .site-footer {
-    margin-top: var(--space-48);
+  .profile-block ul {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm-line-height);
+  }
+
+  .content-col {
+    min-height: 0;
+    padding-inline: var(--space-16);
+  }
+
+  .content {
+    padding-block: var(--space-32);
   }
 }
 
@@ -2367,6 +2457,16 @@ textarea.input {
   .frame {
     display: block;
     max-width: none;
+    padding: 0;
+  }
+
+  .content-col {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .content {
     padding: 0;
   }
 

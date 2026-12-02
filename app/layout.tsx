@@ -31,8 +31,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">跳到主要内容</a>
         <div className="frame">
           <Profile />
-          <main id="main" className="content">{children}</main>
-          <footer className="site-footer"><span>© 2026 Shan Xie · Research Notes</span></footer>
+          <div className="content-col">
+            <main id="main" className="content">{children}</main>
+            <footer className="site-footer"><span>© 2026 Shan Xie · Research Notes</span></footer>
+          </div>
         </div>
       </body>
     </html>

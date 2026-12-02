@@ -17,7 +17,7 @@ export default function Home() {
         <article className="work">
           <p className="work-meta">第一作者 · 已投稿 ICASSP 2027</p>
           <h3>Aligning Visual Reliance for Cross-Lingual Consistency in Multimodal Large Language Models</h3>
-          <p>提出 V-DCO，在不依赖标注的前提下联合对齐跨语言的答案偏好与视觉依赖。</p>
+          <p>提出 V-DCO，联合对齐跨语言的答案偏好与视觉依赖，无需标注。</p>
           <p className="work-result">KnowRecall / MMMB（16 种语言）Top-1 一致率 +1.59 / +1.77</p>
         </article>
         <article className="work">
